@@ -1,6 +1,8 @@
 # com.dd.plist - A Java library for working with property lists
 
-[![Build Status](https://travis-ci.org/3breadt/dd-plist.svg?branch=master)](https://travis-ci.org/3breadt/dd-plist)
+⭐ **Disclaimer**: This is a fork of [3breadt/dd-plist](https://github.com/3breadt/dd-plist) that supports seriaization [annotations](https://github.com/petarov/dd-plist#annotations) and a few fixes. It is behind the mainline, however it works and it is stable enough, and I'm using it in my product for more than 2 years now.
+
+--------
 
 This library enables your Java application to handle property lists of various formats. It is licensed under the terms of the MIT license.
 
