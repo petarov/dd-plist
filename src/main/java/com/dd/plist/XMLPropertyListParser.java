@@ -31,7 +31,11 @@ import org.xml.sax.SAXException;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
-import java.io.*;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
@@ -144,15 +148,8 @@ public class XMLPropertyListParser {
 	public static NSObject parse(File f)
 			throws ParserConfigurationException, IOException, SAXException, PropertyListFormatException,
 			ParseException {
-		InputStream fileInputStream = new Xml10InputStream(new FileInputStream(f));
-		try {
+		try (InputStream fileInputStream = new Xml10InputStream(Files.newInputStream(f.toPath()))) {
 			return parse(getDocBuilder().parse(fileInputStream));
-		} finally {
-			try {
-				fileInputStream.close();
-			} catch (IOException e) {
-				// ignore
-			}
 		}
 	}
 
@@ -171,8 +168,9 @@ public class XMLPropertyListParser {
 	public static NSObject parse(final byte[] bytes)
 			throws ParserConfigurationException, ParseException, SAXException, PropertyListFormatException,
 			IOException {
-
-		return parse(new Xml10InputStream(new ByteArrayInputStream(bytes)));
+		try (InputStream input = new ByteArrayInputStream(bytes)) {
+			return parse(input);
+		}
 	}
 
 	/**
